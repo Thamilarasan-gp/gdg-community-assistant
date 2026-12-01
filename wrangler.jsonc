@@ -1,0 +1,44 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "gdg-community-assistant",
+  "main": "src/worker.ts",
+  "workers_dev": false,
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "triggers": {
+    "crons": ["*/10 * * * *"]
+  },
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.05
+    }
+  },
+  "vars": {
+    // Non-secret destination channel ID for #bot-logs (must be private)
+    "DISCORD_LOGS_CHANNEL_ID": "1577365444161962155",
+    "GEMINI_MODEL": "gemini-3.8-flash",
+    "GMAIL_SEARCH_WINDOW_HOURS": "24",
+    "GMAIL_MAX_RESULTS": "10"
+  },
+  "secrets": {
+    "required": [
+      "GOOGLE_CLIENT_ID",
+      "GOOGLE_CLIENT_SECRET",
+      "GOOGLE_REFRESH_TOKEN",
+      "GEMINI_API_KEY",
+      "DISCORD_BOT_TOKEN"
+    ]
+  },
+  "kv_namespaces": [
+    {
+      "binding": "PROCESSED_EMAILS",
+      "id": "0d42788389f14da5b659ea013d2c17ce"
+    }
+  ]
+}

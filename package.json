@@ -1,0 +1,45 @@
+{
+  "name": "gdg-community-assistant",
+  "version": "1.0.0",
+  "description": "Private Discord logging bot for a GDG on Campus community",
+  "main": "dist/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/index.ts",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "cf:types": "wrangler types",
+    "cf:dev": "wrangler dev --test-scheduled",
+    "cf:dry-run": "wrangler deploy --dry-run",
+    "gmail:auth": "node dist/cli/gmail-auth.js",
+    "test:flow": "node dist/cli/test-flow.js"
+  },
+  "keywords": [
+    "discord",
+    "gdg",
+    "logging",
+    "typescript",
+    "security"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@google-cloud/local-auth": "^3.0.1",
+    "@google/genai": "^3.6.1",
+    "discord.js": "^14.18.0",
+    "dotenv": "^16.4.7",
+    "googleapis": "^190.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.8",
+    "wrangler": "^4.170.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
